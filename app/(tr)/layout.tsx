@@ -61,9 +61,9 @@ export const metadata: Metadata = {
     images: ["/opengraph-image.png"],
   },
   robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
   },
   formatDetection: { telephone: false, email: false, address: false },
 };

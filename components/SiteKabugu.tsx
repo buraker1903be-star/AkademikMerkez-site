@@ -28,14 +28,7 @@ const serif = Instrument_Serif({
   variable: "--font-serif",
 });
 
-/*
-  Ziyaret istatistiği: ArvoOS Analitik modülü (AkademikMerkez paneli →
-  Analitik). Kod çerez kullanmaz, IP saklamaz; form alanlarının içeriğini
-  okumaz, yalnızca "form gönderildi" sayar. Anahtar gizli değil — hangi
-  siteye yazılacağını söylüyor, kaynak alan adı ArvoOS tarafında ayrıca
-  denetleniyor.
-*/
-const ANALITIK_ANAHTARI = "a81f300a74e542c4a4834501fb805954";
+// Pilot ziyaretleri canlı ArvoOS istatistiklerine yazılmaz.
 
 const ICERIGE_GEC = { tr: "İçeriğe geç", en: "Skip to content" };
 
@@ -51,7 +44,6 @@ export default function SiteKabugu({ dil, children }: { dil: Dil; children: Reac
         <div id="icerik">{children}</div>
         <Footer dil={dil} />
         <WhatsAppButton dil={dil} />
-        <script defer src="https://app.arvo-os.com/k.js" data-site={ANALITIK_ANAHTARI} />
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>

@@ -36,6 +36,7 @@ const METIN = {
     not: "Hizmetlerimiz danışmanlık esaslıdır; kişi adına tez, ödev, makale veya başvuru dosyası hazırlanması talepleri kabul edilmez. e-Devlet, YÖKSİS veya ÜAK şifrelerinizi paylaşmayınız.",
     gonderiliyor: "Gönderiliyor…",
     gonder: "Talebimi Gönder",
+    pilot: "Pilot ortamı: Form yalnızca görüntüleme amaçlıdır; gerçek bilgi girmeyin. CRM’e talep gönderilmez.",
   },
   en: {
     alindi: "Your request has been received.",
@@ -59,6 +60,7 @@ const METIN = {
     not: "Our services are strictly consultative; requests to write a thesis, assignment, article or application file on someone's behalf are not accepted. Please do not share your e-Devlet, YÖKSİS or ÜAK passwords.",
     gonderiliyor: "Sending…",
     gonder: "Send My Request",
+    pilot: "Pilot environment: This form is for preview only. Do not enter real information. No request is sent to the CRM.",
   },
 };
 
@@ -116,30 +118,31 @@ export default function LeadForm({ groups, dil = "tr" }: { groups: ServiceGroup[
     <form className="form-card" onSubmit={handleSubmit}>
       <h2>{m.baslik}</h2>
       <p className="form-sub">{m.alt}</p>
+      <p className="form-note" role="status">{m.pilot}</p>
 
       {status === "err" && <p className="form-msg err" role="alert">{errorMsg}</p>}
 
-      <input type="text" name="website" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input type="text" name="website" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" disabled />
 
       <div className="field-grid">
         <div className="field">
           <label htmlFor="name">{m.ad}</label>
-          <input id="name" name="name" type="text" autoComplete="name" required minLength={2} maxLength={120} disabled={busy} />
+          <input id="name" name="name" type="text" autoComplete="name" required minLength={2} maxLength={120} disabled />
         </div>
         <div className="field">
           <label htmlFor="phone">{m.telefon}</label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder={m.telefonOrnek} disabled={busy} />
+          <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder={m.telefonOrnek} disabled />
         </div>
       </div>
 
       <div className="field-grid">
         <div className="field">
           <label htmlFor="email">{m.eposta}</label>
-          <input id="email" name="email" type="email" autoComplete="email" placeholder={m.epostaOrnek} disabled={busy} />
+          <input id="email" name="email" type="email" autoComplete="email" placeholder={m.epostaOrnek} disabled />
         </div>
         <div className="field">
           <label htmlFor="service">{m.hizmet}</label>
-          <select id="service" name="service" required defaultValue={preselected} disabled={busy}>
+          <select id="service" name="service" required defaultValue={preselected} disabled>
             <option value="" disabled>
               {m.seciniz}
             </option>
@@ -159,11 +162,11 @@ export default function LeadForm({ groups, dil = "tr" }: { groups: ServiceGroup[
 
       <div className="field">
         <label htmlFor="message">{m.mesaj}</label>
-        <textarea id="message" name="message" maxLength={1500} placeholder={m.mesajOrnek} disabled={busy} />
+        <textarea id="message" name="message" maxLength={1500} placeholder={m.mesajOrnek} disabled />
       </div>
 
       <label className="consent">
-        <input type="checkbox" required disabled={busy} />
+        <input type="checkbox" required disabled />
         <span>
           {m.kvkkOn}
           <a href={yol(dil, "/kvkk-aydinlatma-metni")} target="_blank" rel="noreferrer">
@@ -175,7 +178,7 @@ export default function LeadForm({ groups, dil = "tr" }: { groups: ServiceGroup[
 
       <p className="form-note">{m.not}</p>
 
-      <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy}>
+      <button className="btn btn-primary btn-lg btn-block" type="submit" disabled>
         {busy ? m.gonderiliyor : m.gonder}
       </button>
     </form>
