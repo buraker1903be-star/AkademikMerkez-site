@@ -1,8 +1,8 @@
 // Sitenin tamamında kullanılan kurumsal bilgiler tek yerden yönetilir.
 export const SITE = {
   name: "Akademik Merkez",
-  url: "https://akademikmerkez.com",
-  appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://app.akademikmerkez.com",
+  url: "http://akademikmerkez-pilot.localhost",
+  appUrl: "http://arvoos-pilot.localhost",
   email: "uzman@akademikmerkez.com",
   phone: "+905060009499",
   phoneDisplay: "0506 000 94 99",

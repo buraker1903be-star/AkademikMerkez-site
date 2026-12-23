@@ -1,3 +1,5 @@
+> **Coolify pilot dalı — DRAFT / HOLD:** Bu dal canlıya birleştirilmez. Teklif gönderimi ve ArvoOS analitiği bilinçli olarak devre dışıdır; ziyaretçi formuna veri girilmez. Ayrı Supabase/anahtar gerekmez. Yerel adres: `http://akademikmerkez-pilot.localhost`. CRM entegrasyonunun canlıya alınması ayrı onay ve uçtan uca doğrulama gerektirir.
+
 # Akademik Merkez — Public Site
 
 Next.js 14 ile hazırlanmış, tamamen statik (SSG) SEO odaklı tanıtım sitesi.

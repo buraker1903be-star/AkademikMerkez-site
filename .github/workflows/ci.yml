@@ -28,3 +28,5 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Pilot izolasyonu
+        run: node --test tests/pilot.test.mjs
